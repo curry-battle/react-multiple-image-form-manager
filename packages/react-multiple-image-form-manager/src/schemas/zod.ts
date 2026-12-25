@@ -42,9 +42,9 @@ export function createImagesSchema(options: ImageSchemaOptions) {
 	const newImageSchema = z.object({
 		...baseImageSchema,
 		status: z.literal(ImageFormStatus.New),
-		id: z.undefined(),
+		id: z.undefined().optional(),
 		file: fileSchema,
-		previewUrl: z.undefined(),
+		previewUrl: z.undefined().optional(),
 		// uploadFile が返す値は URL とは限らない（登録 API に渡す不透明トークンでも
 		// よい）ため URL 検証はかけない。existing 側は本物の URL なので残す
 		uploadRef: z.string().min(1).optional(),
@@ -56,7 +56,7 @@ export function createImagesSchema(options: ImageSchemaOptions) {
 		...baseImageSchema,
 		status: z.literal(ImageFormStatus.Existing),
 		id: idSchema,
-		file: z.undefined(),
+		file: z.undefined().optional(),
 		previewUrl: z.url(),
 		uploadedUrl: z.url(),
 	});
@@ -65,7 +65,7 @@ export function createImagesSchema(options: ImageSchemaOptions) {
 		...baseImageSchema,
 		status: z.literal(ImageFormStatus.ToBeDeleted),
 		id: idSchema,
-		file: z.undefined(),
+		file: z.undefined().optional(),
 		previewUrl: z.url(),
 		uploadedUrl: z.url(),
 	});
