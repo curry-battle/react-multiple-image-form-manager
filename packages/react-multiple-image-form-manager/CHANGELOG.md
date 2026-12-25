@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/curry-battle/react-multiple-image-form-manager/compare/v0.2.2...v0.2.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* zod 4.4 以降で検証に失敗する不具合を直し、脆弱性のある依存を上げる ([#67](https://github.com/curry-battle/react-multiple-image-form-manager/issues/67)) ([8cf7d45](https://github.com/curry-battle/react-multiple-image-form-manager/commit/8cf7d45e7acf63f72326ce6c99b544c415df8f9f))
+
 ## [0.2.2](https://github.com/curry-battle/react-multiple-image-form-manager/compare/v0.2.1...v0.2.2) (2026-09-02)
 
 
