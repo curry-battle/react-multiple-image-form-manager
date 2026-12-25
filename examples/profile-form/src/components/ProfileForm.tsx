@@ -11,7 +11,7 @@ import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { API } from "../api/api";
-import type { UUID } from "../libs/Uuid";
+import { generateUUIDv7, type UUID } from "../libs/Uuid";
 import {
 	profileImageConstraints,
 	type UserProfileFormType,
@@ -30,6 +30,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
 	const form = useForm<UserProfileFormType>({
 		resolver: standardSchemaResolver(userProfileSchema),
 		defaultValues: {
+			id: initialData?.id ?? generateUUIDv7(),
 			name: initialData?.name || "",
 			profileImages: initialData?.profileImages || [],
 		},
